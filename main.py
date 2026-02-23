@@ -9,7 +9,9 @@ def iniciar_servidor():
     # ------------- Configuração do Ngrok ------------
     NGROK_DOMAIN = "enormous-infinite-tahr.ngrok-free.app"
     # Recomenda-se usar variáveis de ambiente para o token
-    NGROK_AUTH_TOKEN = os.environ.get("NGROK_AUTH_TOKEN", "2yy04GbRMzDFhGgaRo3PGRqV5tC_4gkaL24YZ3yhDkNq9wDuh")
+    NGROK_AUTH_TOKEN = os.getenv("NGROK_TOKEN_API")
+    if not token:
+        raise ValueError("O token TOKEN_API não foi encontrado nas variáveis de ambiente.")
 
     if NGROK_AUTH_TOKEN:
         conf.get_default().auth_token = NGROK_AUTH_TOKEN
